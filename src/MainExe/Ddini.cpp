@@ -10,6 +10,7 @@ extern void dbglog(const char* fmt, ...);
 #include <mutex>
 #ifdef __EMSCRIPTEN__
     #include <emscripten.h>
+    #include "cos_em_asm.h"
 #endif
 #ifdef _WIN32
     #include <windows.h>
@@ -270,6 +271,14 @@ __declspec(dllexport) void FlipPages(void) {
     // not resume. One unconditional yield keeps the render+tick loop cooperative in every state.
 
     cos_frame_yield();
+    EM_ASM({
+        if (window.__cosT) {
+            var now = performance.now();
+            window.__cosRewind = (window.__cosRewind || 0) + (now - window.__cosT);
+            window.__cosRn = (window.__cosRn || 0) + 1;
+            window.__cosT = now;
+        }
+    });
     // Poll for a tab resize / fullscreen toggle and re-apply the viewport (backing = tab box; game
     // resolution = tab when windowed, chosen mode when fullscreen). Cheap per-frame check; the heavy
     // surface re-create only runs on an actual change.
@@ -298,8 +307,13 @@ __declspec(dllexport) void FlipPages(void) {
     // every LoadPalette/fog/flash path with zero per-site hooks) and draw via the WebGL2 palette
     // shader — no SDL, no CPU pixel conversion. Everything below is the old SDL renderer path.
     if (offScreenPtr && ScreenPtr) {
+        EM_ASM({ window.__cosP0 = performance.now(); });
         cos_webgl_palette((const unsigned char*)GPal);
         cos_webgl_present((const unsigned char*)ScreenPtr, RealLx, RealLy, Pitch);
+        EM_ASM({
+            window.__cosPresent = (window.__cosPresent || 0) + (performance.now() - window.__cosP0);
+            window.__cosPn = (window.__cosPn || 0) + 1;
+        });
     }
     return;
     // (below: the old SDL renderer path — unreachable on web; compiles against SDLStubs)

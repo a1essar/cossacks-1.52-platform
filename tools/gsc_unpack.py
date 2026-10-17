@@ -57,9 +57,7 @@ def unpack(src, outdir, preview_only=False):
 
 if __name__ == '__main__':
     mode = sys.argv[1] if len(sys.argv) > 1 else 'all'
-    GAME = r"C:\123\Cossacks\Cossacks Back to War v1.52 Classic Edition"
-    OUT = r"C:\cossacks_wasm\web\data"
-    jobs = [(os.path.join(GAME, "all.gsc"),    os.path.join(OUT, "en")),
-            (os.path.join(GAME, "all_ru.gsc"), os.path.join(OUT, "ru"))]
-    for src, out in jobs:
-        unpack(src, out, preview_only=(mode == 'probe'))
+    ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+    GAME = "/Users/magomedesmurziev/Applications/Cossacks Back to War.app/Contents/SharedSupport/prefix/drive_c/GOG Games/Cossacks - Back To War"
+    OUT = os.path.join(ROOT, "web", "data", "en")
+    unpack(os.path.join(GAME, "ALL.GSC"), OUT, preview_only=(mode == 'probe'))

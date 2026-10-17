@@ -30,16 +30,28 @@
     transition:opacity .15s;line-height:38px;text-align:center;padding:0}
   #fsbtn:hover{opacity:1;background:rgba(30,26,18,.85)}
   :fullscreen #fsbtn{opacity:.15}
+  #cosfps{position:fixed;left:8px;top:8px;z-index:7;padding:2px 6px;border-radius:4px;
+    background:rgba(20,17,12,.55);color:#f0d99b;font:12px/16px ui-monospace,monospace;pointer-events:none}
 </style>
 </head>
 <body>
   <div id="wrap"><canvas id="canvas" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas></div>
+  <div id="cosfps">--</div>
   <button id="fsbtn" title="Полный экран (F11)">⛶</button>
   <div id="loading"><div class="t">Cossacks: Back to War <span style="opacity:.65">v1.52</span></div>
     <div class="b"><i id="bar"></i></div><div class="s" id="stat">Загрузка…</div></div>
 
   <script>
     var canvas = document.getElementById('canvas');
+    // Game frames, not display refresh: cos_frame_yield bumps this once per FlipPages.
+    (function(){
+      var n = 0, t = performance.now(), el = document.getElementById('cosfps');
+      window.__cosCountFrame = function(){
+        n++;
+        var now = performance.now();
+        if (now - t >= 500) { if (el) el.textContent = Math.round(n * 1000 / (now - t)) + ' fps'; n = 0; t = now; }
+      };
+    })();
     // Fullscreen ONLY on explicit user action (button or F11). Never programmatic/auto.
     function goFullscreen(){ var el=document.getElementById('wrap');
       (el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el); }

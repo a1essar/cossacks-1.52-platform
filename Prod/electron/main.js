@@ -29,6 +29,17 @@ app.commandLine.appendSwitch('disable-renderer-backgrounding');
 app.commandLine.appendSwitch('disable-background-timer-throttling');
 app.commandLine.appendSwitch('disable-backgrounding-occluded-windows');
 if (process.platform === 'win32') app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion');
+// macOS presents WebGL through ANGLE/Metal and waits for vsync on top of the game's own yield.
+// On a 120 Hz panel that second wait makes the menu stutter. Windows and Linux keep the default.
+if (process.platform === 'darwin') app.commandLine.appendSwitch('disable-gpu-vsync');
+// tools/fps_check.sh sets this. Skip the language picker and present the menu fullscreen,
+// which is how the macOS FPS measurement is taken. Must be before the app is ready.
+const FPS_CHECK = process.env.COS_FPS_CHECK === '1';
+if (FPS_CHECK) {
+  app.commandLine.appendSwitch('remote-debugging-port', process.env.COS_FPS_PORT || '9229');
+  // Chrome 111+ rejects the debugger socket without an allowed origin.
+  app.commandLine.appendSwitch('remote-allow-origins', '*');
+}
 
 const WEB_DIR = path.join(__dirname, '..', 'web');
 let win = null;
@@ -170,7 +181,14 @@ if (!app.requestSingleInstanceLock()) {
     });
     // Load the language chooser (index.html), same as the web version, so the player picks a
     // language; it then navigates to dmcr.html?lang=... The old direct dmcr.html load forced English.
-    win.loadURL(`http://127.0.0.1:${port}/index.html`);
+    // The FPS check skips that click and opens the English menu straight away.
+    // English is the tree shipped in web/data/en; there is no data/ru in this build.
+    if (FPS_CHECK) {
+      win.once('ready-to-show', () => { try { win.setFullScreen(true); } catch (e) {} });
+    }
+    win.loadURL(FPS_CHECK
+      ? `http://127.0.0.1:${port}/dmcr.html?lang=en`
+      : `http://127.0.0.1:${port}/index.html`);
 
     // Window chrome model, identical on Windows/Linux/macOS:
     //   * Maximize (button or title double-click) -> TRUE borderless fullscreen over the taskbar.

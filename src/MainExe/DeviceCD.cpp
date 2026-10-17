@@ -376,11 +376,18 @@ void PlayCDTrack(int Id)
 
 static int PickRandomTrack()
 {
-    int Track;
-    do {
-        Track = (((GetTickCount() & 4095) * NTracks) >> 12) + StartTrack;
-    } while (Track == PrevTrack1 || Track == PrevTrack2 || Track == PrevTrack3);
-    return Track;
+    // One clock read. The old loop called GetTickCount until the bucket changed, and that
+    // bucket stays the same for ~216ms. On wasm each read is a JS import, so a collision
+    // burned the whole menu frame (~200ms) inside this function.
+    if (NTracks <= 0)
+        return StartTrack;
+    int bucket = (((GetTickCount() & 4095) * NTracks) >> 12) % NTracks;
+    for (int i = 0; i < NTracks; i++) {
+        int Track = StartTrack + (bucket + i) % NTracks;
+        if (Track != PrevTrack1 && Track != PrevTrack2 && Track != PrevTrack3)
+            return Track;
+    }
+    return StartTrack + bucket;
 }
 
 void PlayRandomTrack()

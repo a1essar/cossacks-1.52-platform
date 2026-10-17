@@ -112,44 +112,54 @@ addToLibrary({
 
   // Pump queued text sends once the WS is open, and is a safe no-op otherwise. Call every frame
   // from the native UI loop (same spot the LAN browser calls IPCORE.PollLanDiscovery()).
+  cosm_pump__proxy: 'sync',
   cosm_pump__deps: ['$COS_MASTER', '$COS_NET'],
   cosm_pump: function () {
     COS_NET.ensureWs();
     COS_MASTER.flush();
   },
 
+  cosm_connected__proxy: 'sync',
   cosm_connected__deps: ['$COS_MASTER', '$COS_NET'],
   cosm_connected: function () { return COS_NET.wsReady ? 1 : 0; },
 
   // ---- hello / identity ----
+  cosm_connect__proxy: 'sync',
   cosm_connect__deps: ['$COS_MASTER'],
   cosm_connect: function (nickPtr) {
     COS_MASTER.connectNick(UTF8ToString(nickPtr));
   },
 
+  cosm_poll_hello__proxy: 'sync',
   cosm_poll_hello__deps: ['$COS_MASTER'],
   cosm_poll_hello: function () { return COS_MASTER.hello ? 1 : (COS_MASTER.lastError ? -1 : 0); },
 
+  cosm_hello_player_id__proxy: 'sync',
   cosm_hello_player_id__deps: ['$COS_MASTER'],
   cosm_hello_player_id: function () { return (COS_MASTER.hello && COS_MASTER.hello.playerId) | 0; },
 
+  cosm_hello_udp_port__proxy: 'sync',
   cosm_hello_udp_port__deps: ['$COS_MASTER'],
   cosm_hello_udp_port: function () { return (COS_MASTER.hello && COS_MASTER.hello.udpPort) | 0; },
 
+  cosm_hello_udp_interval__proxy: 'sync',
   cosm_hello_udp_interval__deps: ['$COS_MASTER'],
   cosm_hello_udp_interval: function () { return (COS_MASTER.hello && COS_MASTER.hello.udpInterval) | 0; },
 
+  cosm_hello_udp_server__proxy: 'sync',
   cosm_hello_udp_server__deps: ['$COS_MASTER'],
   cosm_hello_udp_server: function (bufPtr, bufLen) {
     stringToUTF8((COS_MASTER.hello && COS_MASTER.hello.udpServer) || '', bufPtr, bufLen);
   },
 
+  cosm_hello_access_key__proxy: 'sync',
   cosm_hello_access_key__deps: ['$COS_MASTER'],
   cosm_hello_access_key: function (bufPtr, bufLen) {
     stringToUTF8((COS_MASTER.hello && COS_MASTER.hello.accessKey) || '', bufPtr, bufLen);
   },
 
   // ---- host ----
+  cosm_host__proxy: 'sync',
   cosm_host__deps: ['$COS_MASTER'],
   cosm_host: function (namePtr, maxPlayers) {
     COS_MASTER.hosted = null;
@@ -157,20 +167,24 @@ addToLibrary({
     COS_MASTER.send({ t: 'host', name: UTF8ToString(namePtr), maxPlayers: maxPlayers, transport: COS_MASTER.caps().indexOf('udp') >= 0 ? 'udp' : 'relay' });
   },
 
+  cosm_poll_hosted__proxy: 'sync',
   cosm_poll_hosted__deps: ['$COS_MASTER'],
   cosm_poll_hosted: function () { return COS_MASTER.hosted ? 1 : (COS_MASTER.lastError ? -1 : 0); },
 
+  cosm_hosted_id__proxy: 'sync',
   cosm_hosted_id__deps: ['$COS_MASTER'],
   cosm_hosted_id: function (bufPtr, bufLen) {
     stringToUTF8((COS_MASTER.hosted && COS_MASTER.hosted.id) || '', bufPtr, bufLen);
   },
 
+  cosm_hosted_transport__proxy: 'sync',
   cosm_hosted_transport__deps: ['$COS_MASTER'],
   cosm_hosted_transport: function () {
     return (COS_MASTER.hosted && COS_MASTER.hosted.transport === 'udp') ? 1 : 0;
   },
 
   // ---- room list ----
+  cosm_list__proxy: 'sync',
   cosm_list__deps: ['$COS_MASTER'],
   cosm_list: function () {
     COS_MASTER.rooms = null;
@@ -178,29 +192,35 @@ addToLibrary({
     COS_MASTER.send({ t: 'list' });
   },
 
+  cosm_poll_rooms__proxy: 'sync',
   cosm_poll_rooms__deps: ['$COS_MASTER'],
   cosm_poll_rooms: function () { return COS_MASTER.rooms ? COS_MASTER.rooms.length : -1; },
 
+  cosm_room_id__proxy: 'sync',
   cosm_room_id__deps: ['$COS_MASTER'],
   cosm_room_id: function (idx, bufPtr, bufLen) {
     var r = COS_MASTER.rooms && COS_MASTER.rooms[idx];
     stringToUTF8(r ? r.id : '', bufPtr, bufLen);
   },
+  cosm_room_name__proxy: 'sync',
   cosm_room_name__deps: ['$COS_MASTER'],
   cosm_room_name: function (idx, bufPtr, bufLen) {
     var r = COS_MASTER.rooms && COS_MASTER.rooms[idx];
     stringToUTF8(r ? r.name : '', bufPtr, bufLen);
   },
+  cosm_room_host__proxy: 'sync',
   cosm_room_host__deps: ['$COS_MASTER'],
   cosm_room_host: function (idx, bufPtr, bufLen) {
     var r = COS_MASTER.rooms && COS_MASTER.rooms[idx];
     stringToUTF8(r ? r.host : '', bufPtr, bufLen);
   },
+  cosm_room_players__proxy: 'sync',
   cosm_room_players__deps: ['$COS_MASTER'],
   cosm_room_players: function (idx) {
     var r = COS_MASTER.rooms && COS_MASTER.rooms[idx];
     return r ? (r.players | 0) : 0;
   },
+  cosm_room_max__proxy: 'sync',
   cosm_room_max__deps: ['$COS_MASTER'],
   cosm_room_max: function (idx) {
     var r = COS_MASTER.rooms && COS_MASTER.rooms[idx];
@@ -208,6 +228,7 @@ addToLibrary({
   },
 
   // ---- join ----
+  cosm_join__proxy: 'sync',
   cosm_join__deps: ['$COS_MASTER'],
   cosm_join: function (roomIdPtr) {
     COS_MASTER.joined = null;
@@ -215,21 +236,26 @@ addToLibrary({
     COS_MASTER.send({ t: 'join', room: UTF8ToString(roomIdPtr) });
   },
 
+  cosm_poll_join__proxy: 'sync',
   cosm_poll_join__deps: ['$COS_MASTER'],
   cosm_poll_join: function () { return COS_MASTER.joined ? 1 : (COS_MASTER.lastError ? -1 : 0); },
 
+  cosm_join_transport__proxy: 'sync',
   cosm_join_transport__deps: ['$COS_MASTER'],
   cosm_join_transport: function () { return (COS_MASTER.joined && COS_MASTER.joined.transport === 'udp') ? 1 : 0; },
 
+  cosm_join_host_addr__proxy: 'sync',
   cosm_join_host_addr__deps: ['$COS_MASTER'],
   cosm_join_host_addr: function (bufPtr, bufLen) {
     stringToUTF8((COS_MASTER.joined && COS_MASTER.joined.hostAddr) || '', bufPtr, bufLen);
   },
 
+  cosm_join_host_port__proxy: 'sync',
   cosm_join_host_port__deps: ['$COS_MASTER'],
   cosm_join_host_port: function () { return (COS_MASTER.joined && COS_MASTER.joined.hostPort) | 0; },
 
   // ---- leave ----
+  cosm_leave__proxy: 'sync',
   cosm_leave__deps: ['$COS_MASTER'],
   cosm_leave: function () {
     COS_MASTER.send({ t: 'leave' });
@@ -239,6 +265,7 @@ addToLibrary({
     COS_MASTER.stopHeartbeat();
   },
 
+  cosm_heartbeat__proxy: 'sync',
   cosm_heartbeat__deps: ['$COS_MASTER'],
   cosm_heartbeat: function () {
     COS_MASTER.send({ t: 'heartbeat' });
@@ -246,6 +273,7 @@ addToLibrary({
 
   // The match just launched (StartGSCGame): the master hides the room from the list and rejects
   // late joiners until the host leaves/re-hosts. Safe no-op for joiners (server checks host).
+  cosm_game_start__proxy: 'sync',
   cosm_game_start__deps: ['$COS_MASTER'],
   cosm_game_start: function () {
     COS_MASTER.send({ t: 'game_start' });
@@ -253,6 +281,7 @@ addToLibrary({
 
   // Match reporting (stats/alive/endgame): binary payloads are tiny (<=64 bytes), sent hex-encoded
   // inside the JSON control channel. The server parses/stores them (GET /stats).
+  cosm_report__proxy: 'sync',
   cosm_report__deps: ['$COS_MASTER'],
   cosm_report: function (kindPtr, gamePtr, dataPtr, len) {
     var n = Math.max(0, Math.min(len | 0, 2048));
@@ -264,6 +293,7 @@ addToLibrary({
     COS_MASTER.send({ t: 'report', kind: UTF8ToString(kindPtr), game: UTF8ToString(gamePtr), data: hex });
   },
 
+  cosm_last_error__proxy: 'sync',
   cosm_last_error__deps: ['$COS_MASTER'],
   cosm_last_error: function (bufPtr, bufLen) {
     stringToUTF8(COS_MASTER.lastError || '', bufPtr, bufLen);

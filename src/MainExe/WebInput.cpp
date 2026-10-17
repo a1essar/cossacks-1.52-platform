@@ -24,6 +24,7 @@
 
 #include <emscripten.h>
 #include <emscripten/html5.h>
+#include "cos_em_asm.h"
 #include <string.h>
 #include "platform_types.h"
 

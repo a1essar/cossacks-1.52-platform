@@ -9,10 +9,10 @@
 # existing manifest (see gsc_unpack.py). Maps are language-neutral -> written to BOTH en and ru.
 import os, subprocess, sys, tempfile, shutil
 
-GAME = r"C:\123\Cossacks\Cossacks Back to War v1.52 Classic Edition"
-UNRAR = r"C:\Program Files\WinRAR\UnRAR.exe"
-WEB = r"C:\cossacks_wasm\web\data"
-LANGS = ["en", "ru"]
+_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+GAME = "/Users/magomedesmurziev/Applications/Cossacks Back to War.app/Contents/SharedSupport/prefix/drive_c/GOG Games/Cossacks - Back To War"
+WEB = os.path.join(_ROOT, "web", "data")
+LANGS = ["en"]
 
 def find_rars():
     out = []
@@ -38,8 +38,8 @@ def main():
             gamerel_dir = os.path.relpath(rdir, GAME)       # e.g. missions\Algeria\Missal01
             ex = os.path.join(tmp, "x")
             shutil.rmtree(ex, ignore_errors=True); os.makedirs(ex, exist_ok=True)
-            # e = extract flat (ignore internal paths); -y assume yes; -o+ overwrite
-            r = subprocess.run([UNRAR, "e", "-y", "-o+", rar, ex + os.sep],
+            # -D extracts flat into ex (no extra containing folder), like UnRAR "e".
+            r = subprocess.run(["unar", "-q", "-f", "-D", "-o", ex, rar],
                                capture_output=True, text=True)
             got = os.listdir(ex)
             if r.returncode != 0 or not got:

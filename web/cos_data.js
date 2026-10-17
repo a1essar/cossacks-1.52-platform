@@ -26,7 +26,7 @@ addToLibrary({
       // so the native pointer would show as a second cursor. !important overrides the inline
       // "cursor: default" that SDL_ShowCursor(SDL_ENABLE) sets, so this holds in every game state.
       try {
-        if (typeof document !== 'undefined' && !window.__cosCursorHidden) {
+        if (typeof document !== 'undefined' && typeof window !== 'undefined' && !window.__cosCursorHidden) {
           window.__cosCursorHidden = 1;
           var st = document.createElement('style');
           st.textContent = 'canvas, #canvas { cursor: none !important; }';
@@ -151,16 +151,21 @@ addToLibrary({
           }
         };
       })();
-      try { window.cosPersist = function () { COS_DATA_STATE.persist(); }; window.cosWebDAV = COS_DATA_STATE.webdav; } catch (e) {}
+      if (typeof window !== 'undefined') {
+        try { window.cosPersist = function () { COS_DATA_STATE.persist(); }; window.cosWebDAV = COS_DATA_STATE.webdav; } catch (e) {}
+      }
     }
   },
 
+  cos_data_init__proxy: 'sync',
   cos_data_init: function () { return 0; },   // manifest is loaded in preRun; nothing to do
 
   // C hook: "a /local file was just written" -> debounce-flush IDBFS to IndexedDB (~400 ms).
+  cos_persist_soon__proxy: 'sync',
   cos_persist_soon__deps: ['$COS_DATA_STATE'],
   cos_persist_soon: function () { COS_DATA_STATE.persistSoon(); },
 
+  cos_fetch_file__proxy: 'sync',
   cos_fetch_file__deps: ['$COS_DATA_STATE'],
   cos_fetch_file: function (canonPtr) {
     var canon = UTF8ToString(canonPtr);
@@ -200,10 +205,34 @@ addToLibrary({
   },
 
 
+  // Visible: hand the frame back without a timer clamp. Hidden: back off.
+  // __cosWork/__cosWait split the milliseconds spent in C (plus stack rewind)
+  // from the milliseconds spent parked in the browser.
   cos_frame_yield__async: true,
   cos_frame_yield: function () {
+    var now = (typeof performance !== 'undefined') ? performance.now() : 0;
+    if (typeof window !== 'undefined' && window.__cosT) {
+      window.__cosWork = (window.__cosWork || 0) + (now - window.__cosT);
+      window.__cosN = (window.__cosN || 0) + 1;
+    }
     return Asyncify.handleAsync(function () {
-      return new Promise(function (resolve) { requestAnimationFrame(function () { resolve(); }); });
+      return new Promise(function (resolve) {
+        var hidden = (typeof document !== 'undefined' && document.hidden);
+        if (!hidden && typeof window !== 'undefined' && window.__cosCountFrame) window.__cosCountFrame();
+        var parked = (typeof performance !== 'undefined') ? performance.now() : 0;
+        function done() {
+          if (typeof window !== 'undefined') {
+            var back = (typeof performance !== 'undefined') ? performance.now() : 0;
+            window.__cosWait = (window.__cosWait || 0) + (back - parked);
+            window.__cosT = back;
+          }
+          resolve();
+        }
+        if (hidden) { setTimeout(done, 100); return; }
+        var ch = window.__cosYieldCh || (window.__cosYieldCh = new MessageChannel());
+        ch.port1.onmessage = function () { done(); };
+        ch.port2.postMessage(0);
+      });
     });
   }
 });

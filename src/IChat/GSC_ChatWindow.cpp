@@ -9,6 +9,7 @@
 
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
+#include "cos_yield.h"
 #endif
 
 __declspec( dllimport ) int GetSound( char* Name );
@@ -1237,7 +1238,7 @@ __declspec( dllexport ) int Process_GSC_ChatWindow( bool Active, RoomInfo* RIF )
 		GRIF = RIF;
 		DSS.RefreshView();
 #ifdef __EMSCRIPTEN__
-		emscripten_sleep( 0 );
+		cos_sleep_ms( 0 );
 #endif
 		CUBC->Visible = CC_Vis;
 		CUBM->Visible = CM_Vis;

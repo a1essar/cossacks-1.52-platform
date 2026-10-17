@@ -1,0 +1,455 @@
+{
+  "total_ms": 10131.8,
+  "samples": 75464,
+  "min_frac": 0.05,
+  "hot": [
+    {
+      "name": "_emscripten_get_now",
+      "self_ms": 5716.6,
+      "frac": 0.5642,
+      "stack": [
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "doRewind (http://127.0.0.1:34011/dmcr.js)",
+        "callUserCallback (http://127.0.0.1:34011/dmcr.js)",
+        "wrapper (http://127.0.0.1:34011/dmcr.js)",
+        "js-to-wasm:: (http://127.0.0.1:34011/dmcr.wasm)",
+        "main (http://127.0.0.1:34011/dmcr.wasm)",
+        "ProcessMessages() (http://127.0.0.1:34011/dmcr.wasm)",
+        "PlayRandomTrack() (http://127.0.0.1:34011/dmcr.wasm)",
+        "platform_get_ticks_ms (http://127.0.0.1:34011/dmcr.wasm)",
+        "wasm-to-js (http://127.0.0.1:34011/dmcr.wasm)",
+        "_clock_time_get (http://127.0.0.1:34011/dmcr.js)",
+        "_emscripten_get_now (http://127.0.0.1:34011/dmcr.js)"
+      ]
+    },
+    {
+      "name": "get buffer",
+      "self_ms": 1216.6,
+      "frac": 0.1201,
+      "stack": [
+        "doRewind (http://127.0.0.1:34011/dmcr.js)",
+        "callUserCallback (http://127.0.0.1:34011/dmcr.js)",
+        "wrapper (http://127.0.0.1:34011/dmcr.js)",
+        "js-to-wasm:: (http://127.0.0.1:34011/dmcr.wasm)",
+        "main (http://127.0.0.1:34011/dmcr.wasm)",
+        "ProcessMessages() (http://127.0.0.1:34011/dmcr.wasm)",
+        "PlayRandomTrack() (http://127.0.0.1:34011/dmcr.wasm)",
+        "platform_get_ticks_ms (http://127.0.0.1:34011/dmcr.wasm)",
+        "wasm-to-js (http://127.0.0.1:34011/dmcr.wasm)",
+        "_clock_time_get (http://127.0.0.1:34011/dmcr.js)",
+        "growMemViews (http://127.0.0.1:34011/dmcr.js)",
+        "get buffer"
+      ]
+    },
+    {
+      "name": "now",
+      "self_ms": 789.4,
+      "frac": 0.0779,
+      "stack": [
+        "doRewind (http://127.0.0.1:34011/dmcr.js)",
+        "callUserCallback (http://127.0.0.1:34011/dmcr.js)",
+        "wrapper (http://127.0.0.1:34011/dmcr.js)",
+        "js-to-wasm:: (http://127.0.0.1:34011/dmcr.wasm)",
+        "main (http://127.0.0.1:34011/dmcr.wasm)",
+        "ProcessMessages() (http://127.0.0.1:34011/dmcr.wasm)",
+        "PlayRandomTrack() (http://127.0.0.1:34011/dmcr.wasm)",
+        "platform_get_ticks_ms (http://127.0.0.1:34011/dmcr.wasm)",
+        "wasm-to-js (http://127.0.0.1:34011/dmcr.wasm)",
+        "_clock_time_get (http://127.0.0.1:34011/dmcr.js)",
+        "_emscripten_get_now (http://127.0.0.1:34011/dmcr.js)",
+        "now"
+      ]
+    },
+    {
+      "name": "bigintToI53Checked",
+      "self_ms": 668.1,
+      "frac": 0.0659,
+      "stack": [
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "doRewind (http://127.0.0.1:34011/dmcr.js)",
+        "callUserCallback (http://127.0.0.1:34011/dmcr.js)",
+        "wrapper (http://127.0.0.1:34011/dmcr.js)",
+        "js-to-wasm:: (http://127.0.0.1:34011/dmcr.wasm)",
+        "main (http://127.0.0.1:34011/dmcr.wasm)",
+        "ProcessMessages() (http://127.0.0.1:34011/dmcr.wasm)",
+        "PlayRandomTrack() (http://127.0.0.1:34011/dmcr.wasm)",
+        "platform_get_ticks_ms (http://127.0.0.1:34011/dmcr.wasm)",
+        "wasm-to-js (http://127.0.0.1:34011/dmcr.wasm)",
+        "_clock_time_get (http://127.0.0.1:34011/dmcr.js)",
+        "bigintToI53Checked (http://127.0.0.1:34011/dmcr.js)"
+      ]
+    },
+    {
+      "name": "_clock_time_get",
+      "self_ms": 651.2,
+      "frac": 0.0643,
+      "stack": [
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "doRewind (http://127.0.0.1:34011/dmcr.js)",
+        "callUserCallback (http://127.0.0.1:34011/dmcr.js)",
+        "wrapper (http://127.0.0.1:34011/dmcr.js)",
+        "js-to-wasm:: (http://127.0.0.1:34011/dmcr.wasm)",
+        "main (http://127.0.0.1:34011/dmcr.wasm)",
+        "ProcessMessages() (http://127.0.0.1:34011/dmcr.wasm)",
+        "PlayRandomTrack() (http://127.0.0.1:34011/dmcr.wasm)",
+        "platform_get_ticks_ms (http://127.0.0.1:34011/dmcr.wasm)",
+        "wasm-to-js (http://127.0.0.1:34011/dmcr.wasm)",
+        "_clock_time_get (http://127.0.0.1:34011/dmcr.js)"
+      ]
+    }
+  ],
+  "top": [
+    {
+      "name": "_emscripten_get_now",
+      "self_ms": 5716.6,
+      "frac": 0.5642,
+      "stack": [
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "doRewind (http://127.0.0.1:34011/dmcr.js)",
+        "callUserCallback (http://127.0.0.1:34011/dmcr.js)",
+        "wrapper (http://127.0.0.1:34011/dmcr.js)",
+        "js-to-wasm:: (http://127.0.0.1:34011/dmcr.wasm)",
+        "main (http://127.0.0.1:34011/dmcr.wasm)",
+        "ProcessMessages() (http://127.0.0.1:34011/dmcr.wasm)",
+        "PlayRandomTrack() (http://127.0.0.1:34011/dmcr.wasm)",
+        "platform_get_ticks_ms (http://127.0.0.1:34011/dmcr.wasm)",
+        "wasm-to-js (http://127.0.0.1:34011/dmcr.wasm)",
+        "_clock_time_get (http://127.0.0.1:34011/dmcr.js)",
+        "_emscripten_get_now (http://127.0.0.1:34011/dmcr.js)"
+      ]
+    },
+    {
+      "name": "get buffer",
+      "self_ms": 1216.6,
+      "frac": 0.1201,
+      "stack": [
+        "doRewind (http://127.0.0.1:34011/dmcr.js)",
+        "callUserCallback (http://127.0.0.1:34011/dmcr.js)",
+        "wrapper (http://127.0.0.1:34011/dmcr.js)",
+        "js-to-wasm:: (http://127.0.0.1:34011/dmcr.wasm)",
+        "main (http://127.0.0.1:34011/dmcr.wasm)",
+        "ProcessMessages() (http://127.0.0.1:34011/dmcr.wasm)",
+        "PlayRandomTrack() (http://127.0.0.1:34011/dmcr.wasm)",
+        "platform_get_ticks_ms (http://127.0.0.1:34011/dmcr.wasm)",
+        "wasm-to-js (http://127.0.0.1:34011/dmcr.wasm)",
+        "_clock_time_get (http://127.0.0.1:34011/dmcr.js)",
+        "growMemViews (http://127.0.0.1:34011/dmcr.js)",
+        "get buffer"
+      ]
+    },
+    {
+      "name": "now",
+      "self_ms": 789.4,
+      "frac": 0.0779,
+      "stack": [
+        "doRewind (http://127.0.0.1:34011/dmcr.js)",
+        "callUserCallback (http://127.0.0.1:34011/dmcr.js)",
+        "wrapper (http://127.0.0.1:34011/dmcr.js)",
+        "js-to-wasm:: (http://127.0.0.1:34011/dmcr.wasm)",
+        "main (http://127.0.0.1:34011/dmcr.wasm)",
+        "ProcessMessages() (http://127.0.0.1:34011/dmcr.wasm)",
+        "PlayRandomTrack() (http://127.0.0.1:34011/dmcr.wasm)",
+        "platform_get_ticks_ms (http://127.0.0.1:34011/dmcr.wasm)",
+        "wasm-to-js (http://127.0.0.1:34011/dmcr.wasm)",
+        "_clock_time_get (http://127.0.0.1:34011/dmcr.js)",
+        "_emscripten_get_now (http://127.0.0.1:34011/dmcr.js)",
+        "now"
+      ]
+    },
+    {
+      "name": "bigintToI53Checked",
+      "self_ms": 668.1,
+      "frac": 0.0659,
+      "stack": [
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "doRewind (http://127.0.0.1:34011/dmcr.js)",
+        "callUserCallback (http://127.0.0.1:34011/dmcr.js)",
+        "wrapper (http://127.0.0.1:34011/dmcr.js)",
+        "js-to-wasm:: (http://127.0.0.1:34011/dmcr.wasm)",
+        "main (http://127.0.0.1:34011/dmcr.wasm)",
+        "ProcessMessages() (http://127.0.0.1:34011/dmcr.wasm)",
+        "PlayRandomTrack() (http://127.0.0.1:34011/dmcr.wasm)",
+        "platform_get_ticks_ms (http://127.0.0.1:34011/dmcr.wasm)",
+        "wasm-to-js (http://127.0.0.1:34011/dmcr.wasm)",
+        "_clock_time_get (http://127.0.0.1:34011/dmcr.js)",
+        "bigintToI53Checked (http://127.0.0.1:34011/dmcr.js)"
+      ]
+    },
+    {
+      "name": "_clock_time_get",
+      "self_ms": 651.2,
+      "frac": 0.0643,
+      "stack": [
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "doRewind (http://127.0.0.1:34011/dmcr.js)",
+        "callUserCallback (http://127.0.0.1:34011/dmcr.js)",
+        "wrapper (http://127.0.0.1:34011/dmcr.js)",
+        "js-to-wasm:: (http://127.0.0.1:34011/dmcr.wasm)",
+        "main (http://127.0.0.1:34011/dmcr.wasm)",
+        "ProcessMessages() (http://127.0.0.1:34011/dmcr.wasm)",
+        "PlayRandomTrack() (http://127.0.0.1:34011/dmcr.wasm)",
+        "platform_get_ticks_ms (http://127.0.0.1:34011/dmcr.wasm)",
+        "wasm-to-js (http://127.0.0.1:34011/dmcr.wasm)",
+        "_clock_time_get (http://127.0.0.1:34011/dmcr.js)"
+      ]
+    },
+    {
+      "name": "wasm-to-js",
+      "self_ms": 395.2,
+      "frac": 0.039,
+      "stack": [
+        "(root)",
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "doRewind (http://127.0.0.1:34011/dmcr.js)",
+        "callUserCallback (http://127.0.0.1:34011/dmcr.js)",
+        "wrapper (http://127.0.0.1:34011/dmcr.js)",
+        "js-to-wasm:: (http://127.0.0.1:34011/dmcr.wasm)",
+        "main (http://127.0.0.1:34011/dmcr.wasm)",
+        "ProcessMessages() (http://127.0.0.1:34011/dmcr.wasm)",
+        "PlayRandomTrack() (http://127.0.0.1:34011/dmcr.wasm)",
+        "platform_get_ticks_ms (http://127.0.0.1:34011/dmcr.wasm)",
+        "wasm-to-js (http://127.0.0.1:34011/dmcr.wasm)"
+      ]
+    },
+    {
+      "name": "growMemViews",
+      "self_ms": 359.5,
+      "frac": 0.0355,
+      "stack": [
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "doRewind (http://127.0.0.1:34011/dmcr.js)",
+        "callUserCallback (http://127.0.0.1:34011/dmcr.js)",
+        "wrapper (http://127.0.0.1:34011/dmcr.js)",
+        "js-to-wasm:: (http://127.0.0.1:34011/dmcr.wasm)",
+        "main (http://127.0.0.1:34011/dmcr.wasm)",
+        "ProcessMessages() (http://127.0.0.1:34011/dmcr.wasm)",
+        "PlayRandomTrack() (http://127.0.0.1:34011/dmcr.wasm)",
+        "platform_get_ticks_ms (http://127.0.0.1:34011/dmcr.wasm)",
+        "wasm-to-js (http://127.0.0.1:34011/dmcr.wasm)",
+        "_clock_time_get (http://127.0.0.1:34011/dmcr.js)",
+        "growMemViews (http://127.0.0.1:34011/dmcr.js)"
+      ]
+    },
+    {
+      "name": "platform_get_ticks_ms",
+      "self_ms": 176.2,
+      "frac": 0.0174,
+      "stack": [
+        "(root)",
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "doRewind (http://127.0.0.1:34011/dmcr.js)",
+        "callUserCallback (http://127.0.0.1:34011/dmcr.js)",
+        "wrapper (http://127.0.0.1:34011/dmcr.js)",
+        "js-to-wasm:: (http://127.0.0.1:34011/dmcr.wasm)",
+        "main (http://127.0.0.1:34011/dmcr.wasm)",
+        "ProcessMessages() (http://127.0.0.1:34011/dmcr.wasm)",
+        "PlayRandomTrack() (http://127.0.0.1:34011/dmcr.wasm)",
+        "platform_get_ticks_ms (http://127.0.0.1:34011/dmcr.wasm)"
+      ]
+    },
+    {
+      "name": "(program)",
+      "self_ms": 38.5,
+      "frac": 0.0038,
+      "stack": [
+        "(root)",
+        "(program)"
+      ]
+    },
+    {
+      "name": "(garbage collector)",
+      "self_ms": 34.9,
+      "frac": 0.0034,
+      "stack": [
+        "(root)",
+        "(garbage collector)"
+      ]
+    },
+    {
+      "name": "PlayRandomTrack()",
+      "self_ms": 29.2,
+      "frac": 0.0029,
+      "stack": [
+        "(root)",
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "doRewind (http://127.0.0.1:34011/dmcr.js)",
+        "callUserCallback (http://127.0.0.1:34011/dmcr.js)",
+        "wrapper (http://127.0.0.1:34011/dmcr.js)",
+        "js-to-wasm:: (http://127.0.0.1:34011/dmcr.wasm)",
+        "main (http://127.0.0.1:34011/dmcr.wasm)",
+        "ProcessMessages() (http://127.0.0.1:34011/dmcr.wasm)",
+        "PlayRandomTrack() (http://127.0.0.1:34011/dmcr.wasm)"
+      ]
+    },
+    {
+      "name": "fetch",
+      "self_ms": 11.7,
+      "frac": 0.0012,
+      "stack": [
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "doRewind (http://127.0.0.1:34011/dmcr.js)",
+        "callUserCallback (http://127.0.0.1:34011/dmcr.js)",
+        "wrapper (http://127.0.0.1:34011/dmcr.js)",
+        "js-to-wasm:: (http://127.0.0.1:34011/dmcr.wasm)",
+        "main (http://127.0.0.1:34011/dmcr.wasm)",
+        "ProcessMessages() (http://127.0.0.1:34011/dmcr.wasm)",
+        "PlayRandomTrack() (http://127.0.0.1:34011/dmcr.wasm)",
+        "wasm-to-js",
+        "_cosa_music_prefetch (http://127.0.0.1:34011/dmcr.js)",
+        "tryBase (http://127.0.0.1:34011/dmcr.js)",
+        "fetch"
+      ]
+    },
+    {
+      "name": "GP_ShowMaskedPict(int, int, GP_Header*, unsigned char*, unsigned char*)",
+      "self_ms": 8.0,
+      "frac": 0.0008,
+      "stack": [
+        "(root)",
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "doRewind (http://127.0.0.1:34011/dmcr.js)",
+        "callUserCallback (http://127.0.0.1:34011/dmcr.js)",
+        "wrapper (http://127.0.0.1:34011/dmcr.js)",
+        "js-to-wasm:: (http://127.0.0.1:34011/dmcr.wasm)",
+        "main (http://127.0.0.1:34011/dmcr.wasm)",
+        "DialogsSystem::ProcessDialogs() (http://127.0.0.1:34011/dmcr.wasm)",
+        "GP_Button_OnDraw(SimpleDialog*) (http://127.0.0.1:34011/dmcr.wasm)",
+        "GP_System::ShowGP(int, int, int, int, unsigned char) (http://127.0.0.1:34011/dmcr.wasm)",
+        "GP_ShowMaskedPict(int, int, GP_Header*, unsigned char*, unsigned char*) (http://127.0.0.1:34011/dmcr.wasm)"
+      ]
+    },
+    {
+      "name": "tryBase",
+      "self_ms": 7.6,
+      "frac": 0.0008,
+      "stack": [
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "doRewind (http://127.0.0.1:34011/dmcr.js)",
+        "callUserCallback (http://127.0.0.1:34011/dmcr.js)",
+        "wrapper (http://127.0.0.1:34011/dmcr.js)",
+        "js-to-wasm:: (http://127.0.0.1:34011/dmcr.wasm)",
+        "main (http://127.0.0.1:34011/dmcr.wasm)",
+        "ProcessMessages() (http://127.0.0.1:34011/dmcr.wasm)",
+        "PlayRandomTrack() (http://127.0.0.1:34011/dmcr.wasm)",
+        "wasm-to-js",
+        "_cosa_music_prefetch (http://127.0.0.1:34011/dmcr.js)",
+        "tryBase (http://127.0.0.1:34011/dmcr.js)"
+      ]
+    },
+    {
+      "name": "main",
+      "self_ms": 5.8,
+      "frac": 0.0006,
+      "stack": [
+        "(root)",
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "doRewind (http://127.0.0.1:34011/dmcr.js)",
+        "callUserCallback (http://127.0.0.1:34011/dmcr.js)",
+        "wrapper (http://127.0.0.1:34011/dmcr.js)",
+        "js-to-wasm:: (http://127.0.0.1:34011/dmcr.wasm)",
+        "main (http://127.0.0.1:34011/dmcr.wasm)"
+      ]
+    },
+    {
+      "name": "texSubImage2D",
+      "self_ms": 3.5,
+      "frac": 0.0003,
+      "stack": [
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "doRewind (http://127.0.0.1:34011/dmcr.js)",
+        "callUserCallback (http://127.0.0.1:34011/dmcr.js)",
+        "wrapper (http://127.0.0.1:34011/dmcr.js)",
+        "js-to-wasm:: (http://127.0.0.1:34011/dmcr.wasm)",
+        "main (http://127.0.0.1:34011/dmcr.wasm)",
+        "DialogsSystem::RefreshView() (http://127.0.0.1:34011/dmcr.wasm)",
+        "FlipPages() (http://127.0.0.1:34011/dmcr.wasm)",
+        "wasm-to-js",
+        "_emscripten_glTexSubImage2D (http://127.0.0.1:34011/dmcr.js)",
+        "texSubImage2D"
+      ]
+    },
+    {
+      "name": "Picture_OnDraw(SimpleDialog*)",
+      "self_ms": 2.5,
+      "frac": 0.0002,
+      "stack": [
+        "(root)",
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "doRewind (http://127.0.0.1:34011/dmcr.js)",
+        "callUserCallback (http://127.0.0.1:34011/dmcr.js)",
+        "wrapper (http://127.0.0.1:34011/dmcr.js)",
+        "js-to-wasm:: (http://127.0.0.1:34011/dmcr.wasm)",
+        "main (http://127.0.0.1:34011/dmcr.wasm)",
+        "DialogsSystem::ProcessDialogs() (http://127.0.0.1:34011/dmcr.wasm)",
+        "Picture_OnDraw(SimpleDialog*) (http://127.0.0.1:34011/dmcr.wasm)"
+      ]
+    },
+    {
+      "name": "GP_ShowMaskedMultiPalPict(int, int, GP_Header*, unsigned char*, unsigned char*)",
+      "self_ms": 1.8,
+      "frac": 0.0002,
+      "stack": [
+        "(root)",
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "doRewind (http://127.0.0.1:34011/dmcr.js)",
+        "callUserCallback (http://127.0.0.1:34011/dmcr.js)",
+        "wrapper (http://127.0.0.1:34011/dmcr.js)",
+        "js-to-wasm:: (http://127.0.0.1:34011/dmcr.wasm)",
+        "main (http://127.0.0.1:34011/dmcr.wasm)",
+        "DialogsSystem::ProcessDialogs() (http://127.0.0.1:34011/dmcr.wasm)",
+        "GP_Button_OnDraw(SimpleDialog*) (http://127.0.0.1:34011/dmcr.wasm)",
+        "GP_System::ShowGP(int, int, int, int, unsigned char) (http://127.0.0.1:34011/dmcr.wasm)",
+        "GP_ShowMaskedMultiPalPict(int, int, GP_Header*, unsigned char*, unsigned char*) (http://127.0.0.1:34011/dmcr.wasm)"
+      ]
+    },
+    {
+      "name": "(anonymous)",
+      "self_ms": 1.7,
+      "frac": 0.0002,
+      "stack": [
+        "wrapper (http://127.0.0.1:34011/dmcr.js)",
+        "js-to-wasm:: (http://127.0.0.1:34011/dmcr.wasm)",
+        "main (http://127.0.0.1:34011/dmcr.wasm)",
+        "DialogsSystem::RefreshView() (http://127.0.0.1:34011/dmcr.wasm)",
+        "FlipPages() (http://127.0.0.1:34011/dmcr.wasm)",
+        "wasm-to-js",
+        "_cos_frame_yield (http://127.0.0.1:34011/dmcr.js)",
+        "handleAsync (http://127.0.0.1:34011/dmcr.js)",
+        "handleSleep (http://127.0.0.1:34011/dmcr.js)",
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)"
+      ]
+    },
+    {
+      "name": "GP_ShowMaskedMultiPalTPict(int, int, GP_Header*, unsigned char*, unsigned char*)",
+      "self_ms": 1.5,
+      "frac": 0.0001,
+      "stack": [
+        "(root)",
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "(anonymous) (http://127.0.0.1:34011/dmcr.js)",
+        "doRewind (http://127.0.0.1:34011/dmcr.js)",
+        "callUserCallback (http://127.0.0.1:34011/dmcr.js)",
+        "wrapper (http://127.0.0.1:34011/dmcr.js)",
+        "js-to-wasm:: (http://127.0.0.1:34011/dmcr.wasm)",
+        "main (http://127.0.0.1:34011/dmcr.wasm)",
+        "DialogsSystem::ProcessDialogs() (http://127.0.0.1:34011/dmcr.wasm)",
+        "GP_Button_OnDraw(SimpleDialog*) (http://127.0.0.1:34011/dmcr.wasm)",
+        "GP_System::ShowGP(int, int, int, int, unsigned char) (http://127.0.0.1:34011/dmcr.wasm)",
+        "GP_ShowMaskedMultiPalTPict(int, int, GP_Header*, unsigned char*, unsigned char*) (http://127.0.0.1:34011/dmcr.wasm)"
+      ]
+    }
+  ]
+}

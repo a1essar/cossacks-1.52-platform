@@ -84,6 +84,7 @@ addToLibrary({
 
   // Send a request payload. num = GW handle, ver/lang from the engine. Payload is the raw Compact
   // command bytes (already including win+key as the last two args of each command).
+  cosgsc_send__proxy: 'sync',
   cosgsc_send__deps: ['$COS_GSC'],
   cosgsc_send: function (num, ver, lang, payloadPtr, len) {
     COS_GSC.ensure();
@@ -100,6 +101,7 @@ addToLibrary({
   },
 
   // -1 if no reply for this num yet, otherwise the payload length (0 is a valid empty reply).
+  cosgsc_poll__proxy: 'sync',
   cosgsc_poll__deps: ['$COS_GSC'],
   cosgsc_poll: function (num) {
     var r = COS_GSC.replies[num];
@@ -108,6 +110,7 @@ addToLibrary({
 
   // Copy the reply payload for num into buf (cap bytes) and drop it from the queue. Returns bytes
   // copied, or -1 if there was no reply.
+  cosgsc_recv__proxy: 'sync',
   cosgsc_recv__deps: ['$COS_GSC'],
   cosgsc_recv: function (num, bufPtr, cap) {
     var r = COS_GSC.replies[num];
@@ -119,6 +122,7 @@ addToLibrary({
   },
 
   // 1 while the transport is usable (or still connecting), 0 once it has failed/closed.
+  cosgsc_connected__proxy: 'sync',
   cosgsc_connected__deps: ['$COS_GSC'],
   cosgsc_connected: function () {
     return (COS_GSC.state === 'open' || COS_GSC.state === 'connecting' || COS_GSC.state === 'idle') ? 1 : 0;

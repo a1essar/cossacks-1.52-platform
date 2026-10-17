@@ -16,6 +16,7 @@
 #ifdef __EMSCRIPTEN__
 
 #include <emscripten.h>
+#include "cos_yield.h"
 #include <string.h>
 #include <stdio.h>
 #include <stdint.h>
@@ -53,7 +54,7 @@ extern "C" int cos_chat_connect(int s, const struct sockaddr* addr, int addrlen)
         int r = cosc_connect_poll(s);
         if (r > 0) { printf("[GSC] cos_chat_connect ok after %dms\n", waited); return 0; }
         if (r < 0) { printf("[GSC] cos_chat_connect FAILED after %dms\n", waited); return -1; }
-        emscripten_sleep(20);
+        cos_sleep_ms(20);
     }
     printf("[GSC] cos_chat_connect TIMEOUT\n");
     return -1;                                          // timed out

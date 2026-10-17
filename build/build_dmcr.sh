@@ -8,7 +8,7 @@ LOG=$COS_ROOT/build/logs; mkdir -p "$OBJ" "$LOG"
 
 # 1) engine objects (rebuild — platform_types.h changed)
 MAIN_SRCS=$(sed -n '/set(MAIN_SOURCES/,/^)/p' "$MAIN/CMakeLists.txt" | grep -E '\.cpp' | sed 's/[[:space:]]//g')
-MAIN_SRCS="$MAIN_SRCS MPlayerStub.cpp SdlEventBridge.cpp WebInput.cpp WebRender.cpp WebSound.cpp SDLStubs.cpp WebNet.cpp"
+MAIN_SRCS="$MAIN_SRCS MPlayerStub.cpp SdlEventBridge.cpp WebInput.cpp WebRender.cpp WebSound.cpp SDLStubs.cpp WebNet.cpp WebYield.cpp"
 CC_SRCS="CommCore CommInet CommInit CommLanDiscovery CommPeers CommPing CommQueue CommRaw CommRecv CommServerList"
 # Original GameSpy Chat SDK (restored verbatim - see src/IChat/cos_chat_net.h) + its C++ wrapper +
 # the room-browser UI + WebChat.cpp's socket-shim implementation. The .c files are genuine 1999-2001
@@ -39,7 +39,7 @@ em++ "$OBJ"/*.o \
   "$XOBJ"/cos_engine.o "$XOBJ"/cos_dispatch.o "$XOBJ"/cos_gameapi_gen.o "$XOBJ"/AI_*.o \
   "$XOBJ"/interp.o "$XOBJ"/decode_x86.o "$XOBJ"/ops_cache.o "$XOBJ"/cos_interp_compat.o \
   -sMAX_WEBGL_VERSION=2 -sMIN_WEBGL_VERSION=2 \
-  -sALLOW_MEMORY_GROWTH=1 -sASYNCIFY -sASSERTIONS=1 \
+  -O3 -pthread -sALLOW_MEMORY_GROWTH=1 -sASYNCIFY -sASSERTIONS=0 \
   -sASYNCIFY_STACK_SIZE=1048576 --profiling-funcs \
   -sFORCE_FILESYSTEM=1 -lidbfs.js --js-library $COS_ROOT/web/cos_data.js \
   --js-library $COS_ROOT/web/cos_audio.js \

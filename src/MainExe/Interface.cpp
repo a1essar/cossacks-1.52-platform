@@ -6,6 +6,7 @@
 #include "ddini.h"
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
+#include "cos_em_asm.h"
 #endif
 
 extern void _hb(const char* label);
@@ -311,7 +312,12 @@ __declspec(dllexport) bool ProcessMessages()
 {
 	// Handle deferred CD track changes (from SDL_mixer callback thread)
 	extern void PollCDPlayback();
+	EM_ASM({ window.__cosB = performance.now(); });
 	PollCDPlayback();
+	EM_ASM({
+		window.__cosCd = (window.__cosCd || 0) + (performance.now() - window.__cosB);
+		window.__cosB = performance.now();
+	});
 
 	if (PDIF_Inside)
 	{
@@ -437,6 +443,10 @@ __declspec(dllexport) bool ProcessMessages()
 			catch (...)
 			{
 			}
+			EM_ASM({
+				window.__cosNi = (window.__cosNi || 0) + (performance.now() - window.__cosB);
+				window.__cosB = performance.now();
+			});
 
 			int TT0 = GetTickCount() - T1;
 			if (TT0 > COUNTER)
@@ -459,6 +469,10 @@ __declspec(dllexport) bool ProcessMessages()
 			catch (...)
 			{
 			}
+			EM_ASM({
+				window.__cosRx = (window.__cosRx || 0) + (performance.now() - window.__cosB);
+				window.__cosB = performance.now();
+			});
 
 			TT0 = GetTickCount() - TT0;
 
@@ -474,6 +488,11 @@ __declspec(dllexport) bool ProcessMessages()
 			catch (...)
 			{
 			}
+			EM_ASM({
+				window.__cosNc = (window.__cosNc || 0) + (performance.now() - window.__cosB);
+				window.__cosNk = (window.__cosNk || 0) + 1;
+				window.__cosB = performance.now();
+			});
 
 			PrevT = T1;
 
@@ -512,6 +531,10 @@ __declspec(dllexport) bool ProcessMessages()
 			TranslateMessage(&msg);
 			DispatchMessage(&msg);
 		}
+
+		EM_ASM({
+			window.__cosPk = (window.__cosPk || 0) + (performance.now() - window.__cosB);
+		});
 
 		if (GPROG.NWeights)
 		{
@@ -6932,9 +6955,17 @@ int processMainMenu()
 
 			InMainMenuLoop = 1;
 
+			EM_ASM({ window.__cosA = performance.now(); });
 			ProcessMessages();
-
+			EM_ASM({
+				window.__cosMsg = (window.__cosMsg || 0) + (performance.now() - window.__cosA);
+				window.__cosA = performance.now();
+			});
 			MMenu.ProcessDialogs();
+			EM_ASM({
+				window.__cosDlg = (window.__cosDlg || 0) + (performance.now() - window.__cosA);
+				window.__cosMn = (window.__cosMn || 0) + 1;
+			});
 
 			MMenu.RefreshView();
 

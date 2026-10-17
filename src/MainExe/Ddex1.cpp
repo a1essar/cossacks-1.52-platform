@@ -12,6 +12,8 @@
 
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
+#include "cos_em_asm.h"
+#include "cos_yield.h"
 #endif
 #include <SDL.h>
 #include "ddini.h"
@@ -4188,9 +4190,9 @@ int PASCAL WinMain(
 	// (that "hang" on Exit). Instead notify the shell: Electron closes its window -> app quits;
 	// a plain browser shows an "exited — play again" overlay. Then park the ASYNCIFY loop
 	// cooperatively so nothing else draws over the overlay. (Settings were already saved above.)
-	emscripten_sleep(0);
+	cos_sleep_ms(0);
 	EM_ASM({ if (window.cosOnExit) window.cosOnExit(); });
-	for (;;) emscripten_sleep(1000);
+	for (;;) cos_sleep_ms(1000);
 #else
 	_exit(0);
 #endif

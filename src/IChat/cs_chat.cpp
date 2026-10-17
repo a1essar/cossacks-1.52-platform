@@ -6,6 +6,7 @@
 
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
+#include "cos_yield.h"
 #endif
 
 #define current_time GetTickCount
@@ -466,7 +467,7 @@ bool ChatSystem::ConnectToChat( char* Nick, char* Info, char* Mail, char* Chat )
 		// WebSocket only delivers bytes to onmessage when the JS event loop gets a turn. Without
 		// yielding here, the server's NICK/USER reply (001 Welcome) can never be dispatched, so
 		// Connected/Error never flip and this spins for the full 40s freezing the tab solid.
-		emscripten_sleep( 0 );
+		cos_sleep_ms( 0 );
 #endif
 	} while (!( Connected || Error || current_time() - t0 > 40000 ));
 	printf( "[GSC] connect-wait done t=%dms Connected=%d Error=%d\n", current_time() - t0, (int) Connected, (int) Error );
@@ -493,7 +494,7 @@ bool ChatSystem::ConnectToChat( char* Nick, char* Info, char* Mail, char* Chat )
 			ProcessMessages();
 			Process();
 #ifdef __EMSCRIPTEN__
-			emscripten_sleep( 0 );   // same reason as the connect-wait loop above
+			cos_sleep_ms( 0 );   // same reason as the connect-wait loop above
 #endif
 		} while (!( ( enterChannelSuccess[0] && enterChannelSuccess[1] ) || Error || current_time() - t0 > 20000 ));
 		if (Error || current_time() - t0 > 20000)

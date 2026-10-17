@@ -17,16 +17,19 @@ addToLibrary({
 
     ensure: function () {
       if (COS_AUDIO.ctx) return COS_AUDIO.ctx;
-      var AC = window.AudioContext || window.webkitAudioContext;
+      // The engine runs on a pthread. AudioContext lives on the page, not in that worker.
+      var root = (typeof window !== 'undefined') ? window : globalThis;
+      var AC = root.AudioContext || root.webkitAudioContext;
       if (!AC) return null;
-      COS_AUDIO.ctx = new AC();
+      try { COS_AUDIO.ctx = new AC(); } catch (e) { return null; }
       COS_AUDIO.master = COS_AUDIO.ctx.createGain();
       COS_AUDIO.master.connect(COS_AUDIO.ctx.destination);
-      // resume on first user gesture (autoplay policy)
       var res = function () { try { COS_AUDIO.ctx.resume(); } catch (e) {} };
-      ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
-        window.addEventListener(ev, res, { once: true, capture: true });
-      });
+      if (typeof root.addEventListener === 'function') {
+        ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
+          root.addEventListener(ev, res, { once: true, capture: true });
+        });
+      }
       return COS_AUDIO.ctx;
     },
     chan: function (c) {
@@ -53,10 +56,12 @@ addToLibrary({
   },
 
   // init (rate hint only — AudioContext resamples per-buffer automatically)
+  cosa_init__proxy: 'sync',
   cosa_init__deps: ['$COS_AUDIO'],
   cosa_init: function (rate) { return COS_AUDIO.ensure() ? 0 : -1; },
 
   // Load PCM16 interleaved -> AudioBuffer. Returns handle (>0) or 0.
+  cosa_load_pcm16__proxy: 'sync',
   cosa_load_pcm16__deps: ['$COS_AUDIO'],
   cosa_load_pcm16: function (ptr, frames, channels, rate) {
     var ctx = COS_AUDIO.ensure(); if (!ctx || frames <= 0) return 0;
@@ -72,10 +77,12 @@ addToLibrary({
     COS_AUDIO.bufs[h] = buf;
     return h;
   },
+  cosa_free__proxy: 'sync',
   cosa_free__deps: ['$COS_AUDIO'],
   cosa_free: function (h) { delete COS_AUDIO.bufs[h]; },
 
   // Play buffer h on channel c (loops: 0 = once, nonzero = infinite)
+  cosa_play__proxy: 'sync',
   cosa_play__deps: ['$COS_AUDIO'],
   cosa_play: function (c, h, loops) {
     var ctx = COS_AUDIO.ensure(); if (!ctx) return -1;
@@ -93,11 +100,14 @@ addToLibrary({
     try { s.start(); } catch (e) { m.playing = false; return -1; }
     return c;
   },
+  cosa_halt__proxy: 'sync',
   cosa_halt__deps: ['$COS_AUDIO'],
   cosa_halt: function (c) { COS_AUDIO.stop(c); },
+  cosa_playing__proxy: 'sync',
   cosa_playing__deps: ['$COS_AUDIO'],
   cosa_playing: function (c) { var m = COS_AUDIO.ch[c]; return (m && m.playing) ? 1 : 0; },
   // volume 0..1 on a channel
+  cosa_volume__proxy: 'sync',
   cosa_volume__deps: ['$COS_AUDIO'],
   cosa_volume: function (c, v) {
     var m = COS_AUDIO.chan(c); if (!m) return;
@@ -105,6 +115,7 @@ addToLibrary({
     m.gain.gain.value = v;
   },
   // panning: l,r in 0..1 (DirectSound-style channel weights) -> StereoPanner -1..+1
+  cosa_pan__proxy: 'sync',
   cosa_pan__deps: ['$COS_AUDIO'],
   cosa_pan: function (c, l, r) {
     var m = COS_AUDIO.chan(c); if (!m || !m.pan) return;
@@ -117,6 +128,7 @@ addToLibrary({
   // track keeps playing while the next one downloads; decodeAudioData runs on a worker thread.
   // A newer request cancels a pending older one (token). LRU cache keeps the last 3 decoded
   // tracks (~46 MB each as float32) so revisits are instant.
+  cosa_music_play__proxy: 'sync',
   cosa_music_play__deps: ['$COS_AUDIO', '$COS_DATA_STATE'],
   cosa_music_play: function (canonPtr, musicCh) {
     var canon = UTF8ToString(canonPtr);
@@ -185,6 +197,7 @@ addToLibrary({
   // Cancel a pending async music request AND stop the playing one. DeviceCD::Stop()/Close() call
   // this: plain halt only kills an already-playing source — a track still downloading/decoding
   // would otherwise start AFTER the stop.
+  cosa_music_cancel__proxy: 'sync',
   cosa_music_cancel__deps: ['$COS_AUDIO'],
   cosa_music_cancel: function (musicCh) {
     COS_AUDIO.musicToken = (COS_AUDIO.musicToken || 0) + 1;
@@ -195,6 +208,7 @@ addToLibrary({
   // Prefetch a track into the decoded cache WITHOUT starting it (no token, no channel change).
   // The engine announces the NEXT playlist pick right after starting the current track, so the
   // track boundary becomes a cache hit instead of a ~0.5 s fetch+decode gap.
+  cosa_music_prefetch__proxy: 'sync',
   cosa_music_prefetch__deps: ['$COS_AUDIO', '$COS_DATA_STATE'],
   cosa_music_prefetch: function (canonPtr) {
     var canon = UTF8ToString(canonPtr);
@@ -227,22 +241,27 @@ addToLibrary({
   // Music channel "active" = already playing OR a track is still downloading/decoding.
   // PlayRandomTrack uses this to keep the current track across menu-tab transitions instead of
   // restarting (= re-downloading) one on every entry, which is what made the music stutter.
+  cosa_music_active__proxy: 'sync',
   cosa_music_active__deps: ['$COS_AUDIO'],
   cosa_music_active: function (musicCh) {
     var m = COS_AUDIO.ch[musicCh];
     return ((m && m.playing) || COS_AUDIO.musicBusy) ? 1 : 0;
   },
 
+  cosa_pause_all__proxy: 'sync',
   cosa_pause_all__deps: ['$COS_AUDIO'],
   cosa_pause_all: function () { if (COS_AUDIO.ctx) try { COS_AUDIO.ctx.suspend(); } catch (e) {} },
+  cosa_resume_all__proxy: 'sync',
   cosa_resume_all__deps: ['$COS_AUDIO'],
   cosa_resume_all: function () { if (COS_AUDIO.ctx) try { COS_AUDIO.ctx.resume(); } catch (e) {} },
   // poll one naturally-finished channel per call; -1 if none (C side drains per frame)
+  cosa_poll_ended__proxy: 'sync',
   cosa_poll_ended__deps: ['$COS_AUDIO'],
   cosa_poll_ended: function () {
     if (!COS_AUDIO.ended.length) return -1;
     return COS_AUDIO.ended.shift();
   },
+  cosa_close__proxy: 'sync',
   cosa_close__deps: ['$COS_AUDIO'],
   cosa_close: function () {
     for (var c in COS_AUDIO.ch) COS_AUDIO.stop(c | 0);

@@ -5,6 +5,7 @@
 
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
+#include "cos_yield.h"
 #endif
 
 // ---------------------------------------------------------------------------------------------
@@ -203,7 +204,7 @@ BOOL CCommCore::InitClient( LPCSTR lpcszServerIP, LPCSTR lpcszUserName, unsigned
 		// yields back to it. Without emscripten_sleep, this loop can spin for the FULL
 		// RETRY_TIME*(RETRY_COUNT+3) (~7.7s) with the connect reply already sitting in the browser's
 		// network stack but never delivered, freezing the tab instead of just taking a moment.
-		emscripten_sleep( 0 );
+		cos_sleep_ms( 0 );
 #endif
 		loopCount++;
 	};

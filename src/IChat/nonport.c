@@ -19,7 +19,8 @@ extern "C" {
 #include "nonport.h"
 
 #ifdef __EMSCRIPTEN__
-#include <emscripten.h>   /* emscripten_sleep for the msleep() yield below */
+#include <emscripten.h>   /* cos_sleep_ms for the msleep() yield below */
+#include "cos_yield.h"
 #endif
 
 #if defined(_WIN32) && !defined(UNDER_CE)
@@ -199,7 +200,7 @@ void msleep(unsigned long msec)
 	// wasm main thread, so a CI_DO_BLOCKING loop (chatMain.c) waiting for a server reply would
 	// spin forever - the WebSocket onmessage that carries that reply can never run. GSC's own UI
 	// code only uses non-blocking SDK calls, but this keeps the SDK's blocking mode safe too.
-	emscripten_sleep(msec ? (int)msec : 1);
+	cos_sleep_ms(msec ? (int)msec : 1);
 	return;
 #endif
 #ifdef _WIN32

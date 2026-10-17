@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
+#include "cos_em_asm.h"
 #endif
 #include "ResFile.h"
 #include "Fastdraw.h"

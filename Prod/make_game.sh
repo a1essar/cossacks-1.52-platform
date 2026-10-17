@@ -24,7 +24,7 @@ cp -f "$WEB"/dmcr.html "$WEB"/dmcr.js "$WEB"/dmcr.wasm "$WEB"/dmcr.data "$WEB"/i
 #  - Emscripten bakes the absolute build path into PACKAGE_NAME (only used on the Node code path);
 #    the browser fetches the relative 'dmcr.data', so force the relative name.
 #  - Strip the builder's local temp include paths that Emscripten leaves in // include: comments.
-sed -i "s#[A-Za-z]:/[^'\"]*/dmcr.data#dmcr.data#g" "$GAME/dmcr.js"
+perl -i -pe 's#[A-Za-z]:/[^'\''"]*/dmcr.data#dmcr.data#g' "$GAME/dmcr.js"
 perl -i -pe 's{(//\s*(?:end\s+)?include:).*$}{$1 (build tmp)} if /\/\/\s*(?:end\s+)?include:/i' "$GAME/dmcr.js"
 
 if [ ! -d "$GAME/data" ]; then

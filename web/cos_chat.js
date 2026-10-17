@@ -53,6 +53,7 @@ addToLibrary({
     }
   },
 
+  cosc_socket__proxy: 'sync',
   cosc_socket__deps: ['$COS_CHAT'],
   cosc_socket: function () {
     var id = COS_CHAT.nextSock++;
@@ -60,6 +61,7 @@ addToLibrary({
     return id;
   },
 
+  cosc_close__proxy: 'sync',
   cosc_close__deps: ['$COS_CHAT'],
   cosc_close: function (s) {
     var sock = COS_CHAT.socks[s];
@@ -67,6 +69,7 @@ addToLibrary({
     delete COS_CHAT.socks[s];
   },
 
+  cosc_connect_start__proxy: 'sync',
   cosc_connect_start__deps: ['$COS_CHAT'],
   cosc_connect_start: function (s) {
     var sock = COS_CHAT.socks[s];
@@ -89,6 +92,7 @@ addToLibrary({
     }
   },
 
+  cosc_connect_poll__proxy: 'sync',
   cosc_connect_poll__deps: ['$COS_CHAT'],
   cosc_connect_poll: function (s) {
     var sock = COS_CHAT.socks[s];
@@ -98,6 +102,7 @@ addToLibrary({
     return 0;
   },
 
+  cosc_send__proxy: 'sync',
   cosc_send__deps: ['$COS_CHAT'],
   cosc_send: function (s, buf, len) {
     var sock = COS_CHAT.socks[s];
@@ -109,6 +114,7 @@ addToLibrary({
     } catch (e) { return -1; }
   },
 
+  cosc_recv__proxy: 'sync',
   cosc_recv__deps: ['$COS_CHAT'],
   cosc_recv: function (s, buf, cap) {
     var sock = COS_CHAT.socks[s];
@@ -123,6 +129,7 @@ addToLibrary({
 
   // 1 iff a following recv() would return real data OR a close/error (see cos_chat_select's
   // comment in WebChat.cpp for why this must never be speculative).
+  cosc_readable__proxy: 'sync',
   cosc_readable__deps: ['$COS_CHAT'],
   cosc_readable: function (s) {
     var sock = COS_CHAT.socks[s];

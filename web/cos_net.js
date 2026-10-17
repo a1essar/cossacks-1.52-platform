@@ -244,6 +244,7 @@ addToLibrary({
     }
   },
 
+  cosn_socket__proxy: 'sync',
   cosn_socket__deps: ['$COS_NET'],
   cosn_socket: function () {
     COS_NET.ensure();
@@ -253,12 +254,14 @@ addToLibrary({
     return id;
   },
 
+  cosn_close__proxy: 'sync',
   cosn_close__deps: ['$COS_NET'],
   cosn_close: function (s) {
     if (COS_NET.useNative() && window.cosElectron) window.cosElectron.udpClose(s);
     delete COS_NET.socks[s];
   },
 
+  cosn_bind__proxy: 'sync',
   cosn_bind__deps: ['$COS_NET'],
   cosn_bind: function (s, port) {
     var k = COS_NET.socks[s]; if (!k) return -1;
@@ -276,6 +279,7 @@ addToLibrary({
   // relayFlag=0 to release back to whatever cosElectron/mode would normally pick (LAN, direct-IP,
   // or a successfully hole-punched Internet room). Safe to call under the browser build too (no-op
   // there - mode is already 1/ws-relay and useNative() is always false).
+  cosn_set_relay_mode__proxy: 'sync',
   cosn_set_relay_mode__deps: ['$COS_NET'],
   cosn_set_relay_mode: function (relayFlag) {
     COS_NET.forceRelay = !!relayFlag;
@@ -285,11 +289,13 @@ addToLibrary({
   // 1 when this process has a real, unrestricted UDP socket (Electron dgram) that can attempt NAT
   // hole punching; 0 in the browser (no raw-socket API - relay is the only possible transport, so
   // there is no point sending UdpHolePuncher keepalives that could only ever be dropped).
+  cosn_has_native_udp__proxy: 'sync',
   cosn_has_native_udp__deps: ['$COS_NET'],
   cosn_has_native_udp: function () {
     return (typeof window !== 'undefined' && window.cosElectron && window.cosElectron.udpSocket) ? 1 : 0;
   },
 
+  cosn_sendto__proxy: 'sync',
   cosn_sendto__deps: ['$COS_NET'],
   cosn_sendto: function (s, buf, len, ip, port) {
     var k = COS_NET.socks[s]; if (!k) return -1;
@@ -320,6 +326,7 @@ addToLibrary({
     return len;
   },
 
+  cosn_recvfrom__proxy: 'sync',
   cosn_recvfrom__deps: ['$COS_NET'],
   cosn_recvfrom: function (s, buf, cap, ipOut, portOut) {
     var k = COS_NET.socks[s]; if (!k) return -1;
@@ -375,6 +382,7 @@ addToLibrary({
   // C++ entry: entering a GSC internet room. hostId = the host's relay peer id (host passes its own
   // cosn_my_relay_id(); joiner passes idFromIp of RIF->RoomIP=10.a.b.c). punchId/keyPtr = the CSHP
   // identity (GlobalRIF.player_id and the login ACCESS key) so the server can correlate CSHP packets.
+  cosn_gsc_room__proxy: 'sync',
   cosn_gsc_room__deps: ['$COS_NET'],
   cosn_gsc_room: function (hostId, punchId, keyPtr, isHost) {
     COS_NET.gscRoom(hostId >>> 0, punchId >>> 0, keyPtr ? UTF8ToString(keyPtr) : '', !!isHost);
@@ -382,10 +390,12 @@ addToLibrary({
 
   // C++ entry: this process's own relay peer id (0 until the relay WS hello arrives). Forces the WS
   // up so an Electron host actually gets an id to advertise as its %CG_IP=10.<id>.
+  cosn_my_relay_id__proxy: 'sync',
   cosn_my_relay_id__deps: ['$COS_NET'],
   cosn_my_relay_id: function () { COS_NET.ensureWs(); return COS_NET.myId | 0; },
 
   // C++ entry: leaving a GSC room — drop internet-room state so a later LAN/direct-IP game is clean.
+  cosn_gsc_leave__proxy: 'sync',
   cosn_gsc_leave__deps: ['$COS_NET'],
   cosn_gsc_leave: function () { COS_NET.internetRoom = false; COS_NET.punchMap = {}; }
 });

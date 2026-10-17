@@ -48,6 +48,7 @@
 
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
+#include "cos_yield.h"
 #endif
 
 void StartExplorer();
@@ -175,7 +176,7 @@ bool ProcessNewInternetLogin()
 		// FlipPages/emscripten_sleep is this build's per-frame browser-event-loop yield: without it
 		// the GSC transport's WebSocket onmessage (the server's enter.dcml / LW_key reply) can never
 		// be delivered and this login loop spins forever, freezing the tab.
-		emscripten_sleep( 0 );
+		cos_sleep_ms( 0 );
 #endif
 
 		if (GetAccessKey)

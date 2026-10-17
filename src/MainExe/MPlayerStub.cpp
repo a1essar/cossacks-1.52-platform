@@ -28,6 +28,7 @@
 
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
+#include "cos_yield.h"
 #endif
 
 // GUIDs need explicit extern linkage in C++ (const = internal linkage by default)
@@ -818,7 +819,7 @@ void LBEnumerateLanSessions(ListBox* LB)
 		// WebSocket relay, whose onmessage can only fire once this thread yields back to the
 		// browser. Without this, the 600ms budget elapses with zero replies ever delivered, so the
 		// server list is always empty regardless of whether anyone is actually hosting.
-		emscripten_sleep( 0 );
+		cos_sleep_ms( 0 );
 #endif
 	}
 

@@ -229,9 +229,10 @@ addToLibrary({
           resolve();
         }
         if (hidden) { setTimeout(done, 100); return; }
-        var ch = window.__cosYieldCh || (window.__cosYieldCh = new MessageChannel());
-        ch.port1.onmessage = function () { done(); };
-        ch.port2.postMessage(0);
+        // One FlipPages per display refresh. MessageChannel returned in under a
+        // millisecond, so SlowLoadPalette's 21 steps finished before the 400 ms
+        // fade and the match kept the previous palette.
+        requestAnimationFrame(function () { done(); });
       });
     });
   }

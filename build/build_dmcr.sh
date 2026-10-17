@@ -39,7 +39,7 @@ em++ "$OBJ"/*.o \
   "$XOBJ"/cos_engine.o "$XOBJ"/cos_dispatch.o "$XOBJ"/cos_gameapi_gen.o "$XOBJ"/AI_*.o \
   "$XOBJ"/interp.o "$XOBJ"/decode_x86.o "$XOBJ"/ops_cache.o "$XOBJ"/cos_interp_compat.o \
   -sMAX_WEBGL_VERSION=2 -sMIN_WEBGL_VERSION=2 \
-  -O3 -pthread -sALLOW_MEMORY_GROWTH=1 -sASYNCIFY -sASSERTIONS=0 \
+  -sALLOW_MEMORY_GROWTH=1 -sASYNCIFY -sASSERTIONS=1 \
   -sASYNCIFY_STACK_SIZE=1048576 --profiling-funcs \
   -sFORCE_FILESYSTEM=1 -lidbfs.js --js-library $COS_ROOT/web/cos_data.js \
   --js-library $COS_ROOT/web/cos_audio.js \

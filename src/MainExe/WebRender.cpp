@@ -14,8 +14,6 @@
 
 #include <emscripten.h>
 #include <emscripten/html5.h>
-#include <emscripten/html5_webgl.h>
-#include "cos_em_asm.h"
 #include <GLES3/gl3.h>
 #include <string.h>
 #include <stdio.h>
@@ -228,6 +226,12 @@ extern "C" void cos_webgl_present(const unsigned char* idx, int w, int h, int pi
     glUseProgram(wr_prog);
     glBindVertexArray(wr_vao);
     glDrawArrays(GL_TRIANGLES, 0, 3);
+
+
+    if (glGetError() != GL_NO_ERROR) {
+        wr_prog = 0; wr_vao = 0; wr_tex_idx = 0; wr_tex_pal = 0; wr_tw = wr_th = 0;
+        wr_lost_seen = 1;
+    }
 }
 
 #endif // __EMSCRIPTEN__

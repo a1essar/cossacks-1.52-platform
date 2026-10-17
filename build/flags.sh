@@ -25,5 +25,5 @@ WARN="-ferror-limit=0 \
 -Wno-invalid-source-encoding -Wno-int-to-pointer-cast -Wno-pointer-to-int-cast"
 
 # -fms-extensions: accept MSVC anon struct/union & member qualification (verified: no _WIN32/_MSC_VER on wasm)
-CXXFLAGS="-O3 -pthread -std=gnu++14 -fms-extensions -fno-strict-aliasing $DEFINES $WARN $INCLUDES $EMPORTS"
-CCFLAGS="-O3 -pthread -std=gnu11 -fms-extensions -fno-strict-aliasing $DEFINES $WARN $INCLUDES $EMPORTS"
+CXXFLAGS="-std=gnu++14 -fms-extensions -fno-strict-aliasing $DEFINES $WARN $INCLUDES $EMPORTS"
+CCFLAGS="-std=gnu11 -fms-extensions -fno-strict-aliasing $DEFINES $WARN $INCLUDES $EMPORTS"

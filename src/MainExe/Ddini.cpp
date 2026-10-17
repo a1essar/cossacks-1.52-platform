@@ -1217,6 +1217,8 @@ __declspec(dllexport) void SlowLoadPalette(LPCSTR lpFileName) {
             if (t >= 1.0f) break;
             SDL_Delay(10);
         }
+        // 21 fast frames can end before 400 ms. The file is the final palette.
+        LoadPalette(lpFileName);
     }
 }
 

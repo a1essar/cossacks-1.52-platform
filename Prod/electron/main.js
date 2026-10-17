@@ -29,9 +29,6 @@ app.commandLine.appendSwitch('disable-renderer-backgrounding');
 app.commandLine.appendSwitch('disable-background-timer-throttling');
 app.commandLine.appendSwitch('disable-backgrounding-occluded-windows');
 if (process.platform === 'win32') app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion');
-// macOS presents WebGL through ANGLE/Metal and waits for vsync on top of the game's own yield.
-// On a 120 Hz panel that second wait makes the menu stutter. Windows and Linux keep the default.
-if (process.platform === 'darwin') app.commandLine.appendSwitch('disable-gpu-vsync');
 // tools/fps_check.sh sets this. Skip the language picker and present the menu fullscreen,
 // which is how the macOS FPS measurement is taken. Must be before the app is ready.
 const FPS_CHECK = process.env.COS_FPS_CHECK === '1';
